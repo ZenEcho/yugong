@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1f22" />
+    <link rel="icon" href="/seal.svg" />
+    <link rel="preload" href="/title.woff2" as="font" type="font/woff2" crossorigin />
+    <title>愚公移山</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="peak" viewBox="0 0 40 32">
+          <path d="m1 28 11-16 4 4L23 3l16 25M9 28 23 3l-1 11 4-1-1 4 7 11M16 16l-2 5-2-2-5 7M16 28h23" />
+          <path d="M7 10a3 3 0 1 0 0-6 3 3 0 1 0 0 6" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="join" viewBox="0 0 32 32">
+          <path
+            d="M4 15h24M7 16v12m18 0V16M4 28h24M16 4c-3 5-8 7-14 7l3 3h22l3-3C24 11 19 9 16 4ZM13 28V17h6v11M10 12l6-5 6 5"
+          />
+        </symbol>
+        <symbol id="resume" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="11" />
+          <path d="M16 1v6m0 18v6M1 16h6m18 0h6M11 22l3-8 8-4-4 8z" />
+        </symbol>
+        <symbol id="gear" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="5" />
+          <path
+            d="M13 3h6l1 4 3 1.5 4-1 3 5-3 3v2l3 3-3 5-4-1-3 1.5-1 4h-6l-1-4-3-1.5-4 1-3-5 3-3v-2l-3-3 3-5 4 1L12 7z"
+          />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 32 32">
+          <path d="M4 12h5l8-7v22l-8-7H4zM21 11q5 5 0 10m4-14q9 9 0 18" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 32 32"><path d="M4 12h5l8-7v22l-8-7H4zM22 12l7 8m-7 0 7-8" /></symbol>
+        <symbol id="max" viewBox="0 0 32 32"><path d="M4 12V4h8m8 0h8v8m0 8v8h-8m-8 0H4v-8" /></symbol>
+        <symbol id="exit" viewBox="0 0 32 32"><path d="m6 6 20 20M26 6 6 26" /></symbol>
+        <symbol id="shovel" viewBox="0 0 32 32">
+          <path d="m6 4 6 6 2-1 1-3-5-5zm5 5 10 10m-6 3 7-7c6 4 7 9 7 14-5 0-10-1-14-7Zm6-3 3 3" />
+        </symbol>
+        <symbol id="team" viewBox="0 0 32 32">
+          <circle cx="12" cy="10" r="5" />
+          <path d="M3 26v-3a9 8 0 0 1 18 0v3M21 6a5 5 0 0 1 0 9m2 2q6 1 6 9" />
+        </symbol>
+        <symbol id="account" viewBox="0 0 32 32">
+          <circle cx="16" cy="10" r="5" /><path d="M5 27v-2a11 8 0 0 1 22 0v2Z"/>
+        </symbol>
+        <symbol id="eye" viewBox="0 0 24 24">
+          <path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/>
+        </symbol>
+        <symbol id="ranking" viewBox="0 0 32 32">
+          <path d="M3 28h26M4 25V14h6v11M13 25V10h6v15M22 25v-8h6v8M13 6l3-4 3 4Z"/>
+        </symbol>
+        <symbol id="pencil" viewBox="0 0 24 24">
+          <path d="m4 16-1 5 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16Zm11-11 4 4M4 16l4 4"/>
+        </symbol>
+        <symbol id="trash" viewBox="0 0 24 24">
+          <path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/>
+        </symbol>
+        <symbol id="copy" viewBox="0 0 32 32"><path d="M12 20H5V5h15v7M12 12h15v15H12z" /></symbol>
+      </defs>
+    </svg>
+    <main id="home">
+      <img id="keyart" src="/mountain.jpg" alt="" fetchpriority="high" />
+      <div class="shade"></div>
+      <div id="motes" aria-hidden="true"></div>
+      <div class="account-bar">
+        <a id="adminBtn" href="/admin" hidden>管理后台</a>
+        <button data-do="account"><svg aria-hidden="true"><use href="#account" /></svg><span id="accountName">登录 · 注册</span></button>
+      </div>
+      <section class="homecontent">
+        <h1 aria-label="愚公移山">
+          <span>愚</span><span>公</span><span>移</span><span>山</span><i aria-hidden="true">王屋</i>
+        </h1>
+        <div class="rule" aria-hidden="true">
+          <b></b><svg><use href="#peak" /></svg><b></b>
+        </div>
+        <nav>
+          <button data-do="continue" id="resumeBtn" hidden>
+            <svg><use href="#resume" /></svg>继续游戏
+          </button>
+          <button data-do="new">
+            <svg><use href="#peak" /></svg>开始移山
+          </button>
+          <button data-do="join">
+            <svg><use href="#join" /></svg>加入房间
+          </button>
+          <button data-do="ranking">
+            <svg><use href="#ranking" /></svg>移山排行
+          </button>
+          <button data-do="settings">
+            <svg><use href="#gear" /></svg>游戏设置
+          </button>
+        </nav>
+      </section>
+      <aside>
+        <a id="sourceLink" href="%YUGONG_SOURCE_URL%" target="_blank" rel="noopener noreferrer">
+          开源地址
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+        </a>
+        <button data-do="prologue" aria-label="播放开场剧情" title="开场剧情">
+          <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M9 5 26 16 9 27Z" /></svg>
+        </button>
+        <button data-do="mute" aria-label="声音" title="声音">
+          <svg><use id="audioSymbol" href="#sound" /></svg>
+        </button>
+        <button data-do="fullscreen" aria-label="全屏" title="全屏">
+          <svg><use href="#max" /></svg>
+        </button>
+      </aside>
+    </main>
+    <dialog id="prologue" aria-label="愚公移山 · 序章">
+      <video width="1920" height="864" preload="none" playsinline aria-label="第一块石头"></video>
+      <form method="dialog">
+        <button type="button" id="filmPlay" aria-label="暂停" title="暂停" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <path class="pause" d="M11 6v20M21 6v20" stroke-width="3"/>
+            <path class="play" d="M9 5 26 16 9 27Z"/>
+          </svg>
+        </button>
+        <button type="button" id="filmSound" aria-label="静音" title="静音">
+          <svg aria-hidden="true"><use href="#sound"/></svg>
+        </button>
+        <button class="skip" title="跳过 (Esc)">
+          跳过<svg aria-hidden="true" viewBox="0 0 32 32"><path d="m6 7 10 9L6 25M16 7l10 9-10 9"/></svg>
+        </button>
+      </form>
+    </dialog>
+    <canvas id="world" hidden aria-label="王屋山第一人称游戏"></canvas>
+    <div id="hud" hidden>
+      <div id="party">
+        <button type="button" class="row" id="roster" tabindex="-1" aria-controls="names">
+          <svg><use href="#team" /></svg><span id="population"></span><em id="room"></em>
+        </button>
+        <div id="names"></div>
+      </div>
+      <div id="mount">
+        <div class="row">
+          <svg><use href="#peak" /></svg><span id="mountName">王屋山</span> <span id="percent"></span>
+        </div>
+        <div class="bar"><b id="progress"></b></div>
+      </div>
+      <div id="readouts">
+        <div id="metrics">
+          <span id="latency">— ms</span>
+          <span id="fps">— FPS</span>
+        </div>
+        <div id="altitude"></div>
+      </div>
+      <div id="target">
+        <div class="reticle"></div>
+        <svg id="tide" hidden viewBox="0 0 48 10" aria-hidden="true">
+          <path d="M1 1Q5 6 14 6L10 3"/><path d="M17 7Q23 10 31 7L28 5"/><path d="M34 6Q43 6 47 1L44 6"/>
+        </svg>
+        <div id="hit"></div>
+        <div id="hint"></div>
+      </div>
+      <div id="markers"></div>
+      <div id="tool">
+        <label class="endurance">体力<meter id="stamina" min="0" max="100" value="100"></meter></label>
+        <svg><use href="#shovel" /></svg>
+        <div>
+          <div id="toolName"></div>
+          <span id="toolInfo"></span>
+        </div>
+      </div>
+      <div id="satchel"></div>
+      <div id="skillBar">
+        <button type="button" class="skill" id="skillQ" title="穿山劲" data-hold="KeyQ" tabindex="-1">
+          <i class="sigil">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M3 25 12 10l4 6 5-11 12 20h-6m-15 0H4m20-1 6 5H6l8-8"/>
+              <path d="m8 23 17-10-7 9 2 1-9 4 5-6z" fill="currentColor" stroke="none"/>
+            </svg><b></b>
+          </i>
+          <span><kbd>Q</kbd>穿山劲</span>
+          <span id="skillWide" hidden><em>长按</em><kbd>Q</kbd>横断</span>
+        </button>
+        <button type="button" class="skill" id="skillR" title="搬山" data-hold="KeyR" tabindex="-1" hidden>
+          <i class="sigil">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M13 32 4 19q-1-5 3-3l5 5-3-12q0-4 3-2l3 9-1-11q1-4 4-1l1 11 1-10q2-3 4 0l-1 11 3-8q3-2 3 2l-1 13-5 9z"/>
+              <path d="m14 23 5-5 5 5-5 5zM17 23h4"/>
+            </svg><b></b>
+          </i>
+          <span><kbd>R</kbd>搬山</span>
+        </button>
+      </div>
+      <div id="touchTools" class="touchOnly">
+        <button type="button" id="touchLight" data-do="light" aria-label="照明" aria-pressed="true">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9h16M11 5h10M16 5V2M9 23h14M13 26h6M16 26v4M9 9q-6 7 0 14m14-14q6 7 0 14M13 9q-3 7 0 14m6-14q3 7 0 14"/></svg>
+        </button>
+        <button type="button" data-do="book" aria-label="开山录">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8Q10 4 3 6v19q7-2 13 2 6-4 13-2V6q-7-2-13 2v19M7 12l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"/></svg>
+        </button>
+        <button type="button" data-do="pause" aria-label="暂停">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7v18M21 7v18" stroke-width="3.5"/></svg>
+        </button>
+      </div>
+      <button type="button" id="stick" class="touchOnly" data-hold="move" aria-label="移动，推至外圈奔跑">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="m44 13 6-5 6 5m-12 74 6 5 6-5M13 44l-5 6 5 6m74-12 5 6-5 6"/>
+        </svg>
+        <i></i>
+      </button>
+      <div id="touchActions" class="touchOnly">
+        <button type="button" data-hold="dig" aria-label="挖掘"><svg aria-hidden="true"><use href="#shovel"/></svg></button>
+        <button type="button" data-hold="fine">精挖</button>
+        <button type="button" id="touchUse" data-hold="KeyE">攀爬</button>
+        <button type="button" data-hold="Space" aria-label="跳跃">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 15 16 5l10 10M16 6v15M8 26h16" stroke-width="2.6"/></svg>
+        </button>
+      </div>
+      <button type="button" class="touchOnly" id="touchBag" data-do="bag" aria-label="行囊">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 7V5a4 3 0 0 1 8 0v2M5 14a11 8 0 0 1 22 0v11a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM10 13h12M9 24v-6h14v6z"/></svg>
+      </button>
+    </div>
+    <section id="loading" hidden>
+      <svg><use href="#peak" /></svg><span>云深山起</span>
+      <div class="loadingbar"></div>
+      <button data-do="home">返回</button>
+    </section>
+    <dialog id="panel" aria-labelledby="heading">
+      <button class="close" data-do="back" title="返回" aria-label="返回">
+        <svg><use href="#exit" /></svg>
+      </button>
+      <h2 id="heading"></h2>
+      <div id="content"></div>
+    </dialog>
+    <output id="notice" hidden aria-live="polite"></output>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

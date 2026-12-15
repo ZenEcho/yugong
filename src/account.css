@@ -1,0 +1,110 @@
+.account-bar {
+  display: flex;
+  position: absolute;
+  inset-block-start: max(1rem, 4vh);
+  inset-inline-end: 3vw;
+  gap: .75rem;
+  z-index: 1;
+  max-width: 94vw;
+}
+.account-bar :is(button, a) {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 2.8rem;
+  padding: .55rem 1.1rem;
+  border: 1px solid #f3deb27d;
+  background: #0a2024bb;
+  color: var(--paper);
+  font-weight: 600;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+#adminBtn { flex: none; text-decoration: none; }
+#adminBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+#accountName { overflow: hidden; text-overflow: ellipsis; }
+.account-bar svg { color: var(--gold); width: 1.4rem; height: 1.4rem; }
+.account-bar :is(button, a):hover { color: var(--gold); background: #10272af0; }
+#authForm { gap: 1.1rem; }
+.auth-field { position: relative; display: grid; gap: .45rem; }
+.auth-field input:not([type=range]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding-inline: .85rem 2.8rem;
+  text-align: start;
+  font: 1rem/1.4 system-ui, sans-serif;
+  border-color: #eed29a88;
+}
+.auth-field input::placeholder { color: #dacfbca6; }
+.auth-field input:focus-visible, .rank-list:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.auth-field input:user-invalid { border-color: #f4a694; }
+.auth-field button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 3rem;
+  height: 3rem;
+  color: #dbc7a5;
+}
+.auth-field button[aria-pressed=true] { background: #ebc88530; color: var(--paper); }
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--gold);
+  margin-top: -.7rem;
+  margin-bottom: -.65rem;
+}
+.auth-links button { padding-block: .75rem; }
+.auth-links button:only-child { margin: auto; }
+.auth-links button:hover { text-decoration: underline; text-underline-offset: .3em; }
+.identity {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.15rem;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+#recoveryCode {
+  font: 600 clamp(14px, 3vw, 16px)/1.9 ui-monospace, monospace;
+  user-select: all;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: #06131280;
+  border-block: 1px solid var(--line);
+  padding: 1rem;
+}
+.rank-list {
+  container-type: inline-size;
+  max-block-size: 60vh;
+  overflow: auto;
+  text-align: center;
+  overscroll-behavior: contain;
+  font-variant-numeric: tabular-nums;
+}
+.rank-list table { width: 100%; border-spacing: 0; text-align: right; }
+.rank-list thead { position: sticky; top: 0; color: var(--gold); background: #2b3c39; }
+.rank-list :is(th, td) { padding: .8rem .6rem; border-bottom: 1px solid var(--line); font-weight: normal; }
+.rank-list :is(th, td):first-child { text-align: center; }
+.rank-list th:nth-child(2) { text-align: left; overflow-wrap: anywhere; }
+#scores tr[data-place] td:first-child { color: var(--gold); font-weight: bold; }
+#scores .my-score { background: #d3ab6724; color: var(--gold); }
+@container (width < 26rem) {
+  .rank-list :is(th, td) { padding-inline: .3rem; font-size: .9rem; }
+  .rank-list :is(th, td):last-child { display: none; }
+  .rank-list td:nth-child(3) { white-space: nowrap; }
+}
+#saveList[aria-busy=true]::before, .rank-list[aria-busy=true]::before { content: '读取中…'; }
+.loadSave .saveLabel { display: grid; min-width: 0; gap: .2rem; }
+.loadSave small { font-variant-numeric: tabular-nums; color: #d7ccbb; }
+@media (max-height: 475px) and (orientation: landscape) {
+  .homecontent { font-size: min(9vw, 14vh); }
+  .homecontent nav { font-size: clamp(14px, 4.5vh, 18px); }
+}
+@media (max-width: 480px) {
+  .account-bar :is(button, a) { padding-inline: .8rem; }
+  dialog:has(.auth-field, .rank-list, #recoveryCode) { padding-inline: 1.25rem; }
+}

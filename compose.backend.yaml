@@ -1,0 +1,7 @@
+services:
+  game:
+    build:
+      target: backend
+    environment:
+      ORIGIN_SECRET: "${ORIGIN_SECRET:?Set ORIGIN_SECRET in .env}"
+      TRUST_PROXY: "1"

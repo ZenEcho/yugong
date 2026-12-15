@@ -1,0 +1,38 @@
+#archive {
+  display: grid;
+  gap: .8rem;
+  max-block-size: 54vh;
+  overflow-y: auto;
+  margin-block-end: 1.2rem;
+  overscroll-behavior: contain;
+}
+#archive article {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-block-end: .8rem;
+  border-block-end: 1px solid var(--line);
+}
+#archive img {
+  inline-size: min(100%, 18rem);
+  object-fit: cover;
+  border-radius: .3rem;
+}
+#archive article div {
+  text-align: start;
+  display: grid;
+  gap: .6rem;
+  font-variant-numeric: tabular-nums;
+}
+#archive strong, #toolInfo.available {
+  color: var(--gold);
+}
+.victory-replay {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.victory-replay button {
+  padding-inline: .25rem;
+}

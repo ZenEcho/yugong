@@ -1,0 +1,14 @@
+Poly Haven · CC0 1.0 Universal
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+https://polyhaven.com/a/mountainside
+https://polyhaven.com/a/coastal_cliff_02
+https://polyhaven.com/a/boulder_01
+
+The three original 2K glTF scans were normalised, simplified with meshoptimizer
+to three levels of detail and packed with the source JPEGs into binary glTF.
+Cliff edges fold inward, with corresponding local normal corrections.
+
+https://polyhaven.com/a/cliff_side
+Original 4K diffuse, OpenGL normal, ARM and displacement JPEGs.

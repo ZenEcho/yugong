@@ -1,0 +1,91 @@
+.player-editor {
+  container: player / inline-size;
+}
+.player-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .35rem;
+}
+.player-fields {
+  block-size: clamp(12rem, 95dvh - 19rem, 30rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding: .3rem;
+  scroll-padding-block: .35rem;
+}
+.player-fields fieldset {
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+.player-fields fieldset + fieldset { margin-block-start: 1.25rem; }
+.player-fields legend {
+  padding: 0;
+  margin-block-end: .65rem;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem 1rem;
+  align-items: end;
+}
+.player-grid label {
+  justify-content: start;
+  gap: .3rem;
+  margin-block-end: .3rem;
+  color: #e4d8c0;
+  font-size: .95rem;
+}
+.player-grid svg { color: var(--gold); }
+.player-grid svg[data-grade="0"] { color: #78e5d6; }
+.player-grid svg[data-grade="1"] { color: #d4a1ff; }
+.player-grid :is(input, select) { font-family: system-ui, sans-serif; }
+.player-grid :is(input, select):disabled { opacity: 1; color: #e4d8c0; }
+.player-grid input[aria-invalid="true"] { border-color: #ffb499; }
+.player-effect output { color: var(--gold); }
+.player-effect output:not(:empty) { display: block; margin-block-start: .5rem; }
+.player-effect:has([aria-invalid="true"]) output { color: #ffb499; }
+.player-grid.player-reset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.25rem;
+}
+.player-reset label {
+  cursor: pointer;
+  min-block-size: 3rem;
+  margin: 0;
+  gap: .55rem;
+}
+.player-grid.player-reset input[type="checkbox"] {
+  accent-color: var(--gold);
+  flex: none;
+  min-block-size: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+.player-position, .player-pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.player-counts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.player-tool { grid-template-columns: minmax(0, 1fr); }
+@container player (inline-size < 39rem) {
+  .player-grid:not(.player-tool) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .player-grid.player-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .player-effect button { grid-column: 1 / -1; }
+}
+@container player (inline-size < 26rem) {
+  .player-grid.player-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .player-grid :is(input:not([type="range"]), select), .player-editor .player-tabs button { padding-inline: .35rem; }
+  .player-grid label { font-size: .88rem; }
+}
+@container player (inline-size < 21rem) {
+  .player-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .player-fields { block-size: clamp(12rem, 95dvh - 22rem, 30rem); }
+}
+@container player (inline-size < 14rem) {
+  .player-fields .player-grid { grid-template-columns: minmax(0, 1fr); }
+}

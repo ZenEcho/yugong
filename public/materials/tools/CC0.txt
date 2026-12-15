@@ -1,0 +1,17 @@
+Poly Haven · CC0 1.0 Universal
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Brown Leather by Rob Tuytel
+https://polyhaven.com/a/brown_leather
+brown_leather_albedo.jpg, brown_leather_nor_gl.jpg, brown_leather_arm.jpg
+
+Metal Plate 02 by Rob Tuytel
+https://polyhaven.com/a/metal_plate_02
+metal_plate_02_diff.jpg, metal_plate_02_nor_gl.jpg, metal_plate_02_arm.jpg
+
+Rough Wood by Rob Tuytel
+https://polyhaven.com/a/rough_wood
+rough_wood_diff.jpg, rough_wood_nor_gl.jpg, rough_wood_arm.jpg
+
+Original 1K JPGs. Albedo, OpenGL tangent-space normal, packed ambient occlusion/roughness/metalness.

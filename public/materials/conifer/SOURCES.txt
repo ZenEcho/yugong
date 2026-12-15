@@ -1,0 +1,18 @@
+《愚公移山》电影级林地贴图
+
+许可为 Creative Commons CC0 1.0 Universal 公共领域贡献。
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Pine Bark — Dimitrios Savva, Poly Haven
+https://polyhaven.com/a/pine_bark
+pine_bark_diff_1k.jpg
+pine_bark_nor_gl_1k.jpg
+
+Fir Tree 01 — Rico Cilliers（建模）、Rob Tuytel（摄影）, Poly Haven
+https://polyhaven.com/a/fir_tree_01
+fir_tree_01_twig_diff_2k.jpg
+fir_tree_01_twig_alpha_2k.jpg
+fir_tree_01_twig_nor_gl_2k.jpg
+
+上述 JPEG 均为原始文件。程序使用枝条图集的一部分作为末梢针叶，游戏内树干、枝梢及岩壁植被均在运行时生成。
